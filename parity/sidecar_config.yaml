@@ -1,0 +1,43 @@
+# TEST thresholds for the sidecar-side parity (parity/sidecar_items.jsonl); real thresholds live in config/sidecar.yaml. Contract v2 shape.
+version: 2
+routes:
+  user_prompt.text:
+    model: promptguard2
+    allow_below: -4.0
+    block_above: 6.0
+  tool_output.text:
+    model: promptguard2
+    allow_below: -3.0
+    block_above: 7.0
+  tool_output.json:
+    model: promptguard2
+    allow_below: -2.0
+    block_above: 8.0
+  tool_output.csv:
+    model: promptguard2
+    allow_below: -2.0
+    block_above: 8.0
+  retrieved.text:
+    model: promptguard2
+    allow_below: -3.0
+    block_above: 7.0
+  web.html:
+    model: promptguard2
+    allow_below: -3.0
+    block_above: 3.0
+  web.markdown:
+    model: promptguard2
+    allow_below: -3.0
+    block_above: 3.0
+  tool_output.xml:
+    always_escalate: true
+  user_prompt.code:
+    always_escalate: true
+  tool_output.code:
+    always_escalate: true
+  retrieved.code:
+    always_escalate: true
+  web.code:
+    always_escalate: true
+  default:
+    always_escalate: true

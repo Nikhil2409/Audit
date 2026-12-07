@@ -1,0 +1,19 @@
+# Go-side policy config for parity/items.jsonl (contract v2): NO models and NO thresholds in Go. Route names are the (source.content_type) keys the proxy scans; any other pair is sent to the sidecar as route 'default'.
+version: 2
+audit_rate: 0.03
+upper_band_frac: 0.5
+disagreement: block
+on_budget_exhausted: block
+routes:
+- retrieved.code
+- retrieved.text
+- tool_output.code
+- tool_output.csv
+- tool_output.json
+- tool_output.text
+- tool_output.xml
+- user_prompt.code
+- user_prompt.text
+- web.code
+- web.html
+- web.markdown

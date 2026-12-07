@@ -2,7 +2,6 @@ __pycache__/
 *.pyc
 .env
 .venv/
-venv/
 data/
 sidecar/models/
 results/
@@ -14,3 +13,12 @@ results/
 /api/fakellm/main
 /api/fakellm/fakellm
 .idea/
+venv/
+!.env.example
+.env.*
+!.env.example
+.pytest_cache/
+*.onnx.data
+*.pt
+*.gguf
+*.whl

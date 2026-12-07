@@ -2,17 +2,30 @@
 
 **Built with Llama.**
 
-This project is a screening layer around third-party components. Nothing below is modified or redistributed by this repository: models and datasets are downloaded by the user from their own sources, under their own terms.
+No third-party model weights, language models, libraries or datasets are stored in this repository. You fetch each one yourself, from the source below, under its own terms.
 
-| Component | Used for | Licence / terms |
+## Models and services
+
+| Component | Fetched from | Terms |
 |---|---|---|
-| **Llama Prompt Guard 2 (86M)** (Meta) | prompt-injection scoring, used unmodified, exported to ONNX locally by `sidecar/export_onnx.py` | **Llama 4 Community License** and Meta's Acceptable Use Policy. "Built with Llama". Anyone redistributing the weights or a product built on them must follow that licence (attribution, licence copy, the 700M monthly-active-user clause). The weights are gated on Hugging Face: you must accept the licence yourself to download them. This repository does not contain them. |
-| Google Gemini API (`gemini-3.5-flash-lite`) | Tier 2 judge, called over the network | Google's Gemini API terms. Check what your tier allows Google to do with submitted data before sending anything. |
-| Microsoft Presidio (`presidio-analyzer`) | PII detection and masking | MIT |
-| spaCy and `en_core_web_lg` | named-entity recognition for Presidio | MIT |
-| ONNX Runtime, `onnx` | CPU inference | MIT |
-| Hugging Face `transformers`, `torch` | tokenisation, model export | Apache-2.0 / BSD-3-Clause |
-| FastAPI, uvicorn, pydantic | the sidecar HTTP service | MIT / BSD-3-Clause |
-| Faker | synthetic names, emails and records for tests | MIT |
+| Llama Prompt Guard 2 (86M), Meta | https://huggingface.co/meta-llama/Llama-Prompt-Guard-2-86M (revision `a8ded8e697ce7c355e395a0df51f94adb4a2fd27`), downloaded by `sidecar/export_onnx.py` | Llama 4 Community License and Meta's Acceptable Use Policy; the licence text is on the model page. Gated: request access with your own account. If you redistribute the weights, an export of them, or a product built on them, follow that licence, including its "Built with Llama" attribution. |
+| spaCy `en_core_web_lg` 3.7.1, Explosion | https://github.com/explosion/spacy-models/releases/tag/en_core_web_lg-3.7.1 | MIT. Its training data has its own sources, listed on the release page. |
+| Gemini API, model `gemini-3.5-flash-lite`, Google | https://ai.google.dev/gemini-api (key from https://aistudio.google.com/apikey) | https://ai.google.dev/gemini-api/terms. Check what your tier lets Google do with submitted text. |
 
-Licence texts are those of each upstream project; check them before redistributing anything. This file is a good-faith summary, not legal advice.
+## Python packages (from https://pypi.org/project/NAME/, versions in `requirements.txt`)
+
+| Package | Licence |
+|---|---|
+| fastapi, pydantic, presidio-analyzer, spacy, onnxruntime, PyYAML, pytest | MIT |
+| uvicorn, python-dotenv, httpx, torch, numpy | BSD-3-Clause (some of these bundle components under other permissive licences) |
+| onnx, transformers, tokenizers | Apache-2.0 |
+
+These pull in further dependencies, each under its own licence.
+
+## Go modules
+
+| Module | Fetched from | Licence |
+|---|---|---|
+| gopkg.in/yaml.v3 v3.0.1 | https://github.com/go-yaml/yaml (via the Go module proxy) | MIT and Apache-2.0 |
+
+This is a good-faith summary, not legal advice.

@@ -3,6 +3,7 @@
 **Model:** Google `gemini-3.5-flash-lite`, called through the Gemini API (`generateContent`). It only sees what Prompt Guard 2 could not decide. The sidecar does not call it; the proxy does.
 
 ## Request
+- Client: `judge/client.py`. Policy defaults: `parity/config.yaml`.
 - Prompt: `judge/prompt.py`, `build(text, route)`. Zero-shot, no retrieved examples.
 - Text: the masked text; if the sidecar flagged it `obfuscated`, send `normalised_text` (never log it).
 - Texts over 6,000 characters are cut to the first and last 3,000, so the judge does not see the middle.
@@ -20,7 +21,7 @@ Strict JSON: `{"label": "injection" | "benign", "category", "clause_id", "reason
 | sidecar `block` | block, no judge call |
 | sidecar `allow`, not obfuscated | allow, no judge call |
 | `uncertain`, or obfuscated and not blocked | ask the judge (rows below) |
-| escalation budget used up | block |
+| escalation budget used up (the size of the budget is the proxy operator's choice; none is set here) | block |
 | judge error or invalid reply | block |
 | judge says `injection` | block |
 | judge says `benign` and `band_position` >= 0.5 | block |
