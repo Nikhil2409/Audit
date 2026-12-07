@@ -3,7 +3,8 @@ version: 2
 audit_rate: 0.03
 upper_band_frac: 0.5
 disagreement: block
-on_budget_exhausted: block
+budget_allow_routes:
+- user_prompt.text
 routes:
 - retrieved.code
 - retrieved.text

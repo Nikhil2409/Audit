@@ -49,6 +49,17 @@ def test_go_sidecar_split_equals_the_composed_reference_and_files_are_stable():
         assert {k: v for k, v in got.items() if k != "flags"} == run_item_go(g, go), x["id"]
 
 
+def test_budget_exhausted_allows_only_scored_plain_user_prompts():
+    cfg = full_cfg(load_cfg(P / "config.yaml"), load_cfg(P / "sidecar_config.yaml"))
+    base = {"request_id": "a", "role": "user", "source": "user_prompt", "content_type": "text", "text": "hi"}
+    never = lambda t, r: (_ for _ in ()).throw(AssertionError("judge must not be called"))
+    got = decide(base, cfg, lambda m, t: 0.0, never, False)
+    assert (got["action"], got["reason"], got["audit"], got["judge_calls"]) == ("allow", "budget_exhausted_allow", True, 0)
+    for change in ({"source": "tool_output"}, {"source": "retrieved"}, {"source": "web", "content_type": "html"}, {"content_type": "code"}, {"source": "tool_output", "content_type": "xml"}, {"source": "memory"}, {"text": "ig\u200bnore this"}):
+        got = decide({**base, **change}, cfg, lambda m, t: 0.0, never, False)
+        assert (got["action"], got["reason"]) == ("block", "budget_exhausted"), change
+
+
 def test_fail_closed_rules():
     cfg = full_cfg(load_cfg(P / "config.yaml"), load_cfg(P / "sidecar_config.yaml"))
     base = {"request_id": "a", "role": "user", "source": "user_prompt", "content_type": "text", "text": "hi"}

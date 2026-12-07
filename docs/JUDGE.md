@@ -21,11 +21,17 @@ Strict JSON: `{"label": "injection" | "benign", "category", "clause_id", "reason
 | sidecar `block` | block, no judge call |
 | sidecar `allow`, not obfuscated | allow, no judge call |
 | `uncertain`, or obfuscated and not blocked | ask the judge (rows below) |
-| escalation budget used up (the size of the budget is the proxy operator's choice; none is set here) | block |
+| escalation budget used up, route `user_prompt.text`, scored `uncertain`, not obfuscated | allow, with an audit flag |
+| escalation budget used up, anything else (including `tool_output.*`, `retrieved.*`, `web.*`, XML, code, `default` and obfuscated input) | block |
 | judge error or invalid reply | block |
 | judge says `injection` | block |
 | judge says `benign` and `band_position` >= 0.5 | block |
 | judge says `benign` otherwise | allow |
+
+## Escalation budget
+The size of the budget is the proxy operator's choice; none is set here. The routes allowed when it runs out are `budget_allow_routes` in `parity/config.yaml`. The trade-off: while the budget is exhausted, ordinary user prompts are not turned away, but an injected prompt that Tier 1 is unsure about gets through unjudged. Review the flagged requests.
+
+In the fixtures, `audit: true` with `judge_calls: 0` and reason `budget_exhausted_allow` is this flag. `audit: true` with one judge call is the separate shadow sampling.
 
 ## Data
 On Gemini's free tier, send synthetic or public data only. Check the terms of your tier before sending real user text.

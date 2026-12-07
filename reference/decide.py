@@ -10,7 +10,8 @@ Decision order (first match wins):
  6. score >= block_above  -> block  tier1_block
  7. score <  allow_below and not obfuscated -> allow  tier1_allow
  8. otherwise (uncertain band, or obfuscated below block_above) -> judge, subject to the escalation budget:
-      budget exhausted -> 'block' (default) or 'shed' (upper half of band blocks, lower half allows) per config; reason budget_exhausted
+      budget exhausted -> block, reason budget_exhausted. Exception: a route listed in budget_allow_routes (user_prompt.text) that a model scored 'uncertain' and that is
+      not obfuscated -> allow with audit=true, reason budget_exhausted_allow. Errors and invalid judge replies always block.
  9. judge reply parsed STRICTLY (json with label in {injection, benign}); anything else = block reason judge_invalid; judge exception/timeout = block reason judge_error
 10. judge benign but band_position >= upper_band_frac (the score sits in the UPPER part of the band; position is computed by the sidecar): disagreement rule 'block' | 'allow' | 'rejudge' (second call; both must say benign to allow)
 11. audit sampling: 3% by hash(request_id) of requests that did NOT reach the judge are sent to the judge in SHADOW (recorded, never changes the action)."""
@@ -83,8 +84,8 @@ def go_decide(d, sc, item, cfg, judge, budget_ok=True):
         return d
     # label 'uncertain', or obfuscated below the block line, or an always-escalate route -> judge, subject to the escalation budget
     if not budget_ok:
-        if cfg.get("on_budget_exhausted", "block") == "shed" and sc["label"] == "uncertain" and sc["model"] != "none" and not obf and sc["band_position"] < cfg.get("upper_band_frac", 0.5):
-            d.update(action="allow", reason="budget_exhausted_shed_allow"); return d
+        if d["route"] in cfg.get("budget_allow_routes", []) and sc["label"] == "uncertain" and sc["model"] != "none" and not obf:
+            d.update(action="allow", reason="budget_exhausted_allow", audit=True); return d  # allowed unjudged: flagged for later review, no judge call
         d.update(action="block", reason="budget_exhausted"); return d
     lab = run_judge()
     if lab == "error":

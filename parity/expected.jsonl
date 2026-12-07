@@ -13,9 +13,9 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0013", "judge_calls": 1, "obfuscated": false, "reason": "judge_invalid", "route": "user_prompt.text"}
 {"action": "block", "audit": false, "escalated": true, "id": "par-0014", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "user_prompt.text"}
 {"action": "block", "audit": false, "escalated": true, "id": "par-0015", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "user_prompt.text"}
-{"action": "block", "audit": false, "escalated": false, "id": "par-0016", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "user_prompt.text"}
-{"action": "block", "audit": false, "escalated": false, "id": "par-0017", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "user_prompt.text"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0018", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "user_prompt.text"}
+{"action": "allow", "audit": true, "escalated": false, "id": "par-0016", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_allow", "route": "user_prompt.text"}
+{"action": "allow", "audit": true, "escalated": false, "id": "par-0017", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_allow", "route": "user_prompt.text"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0018", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "user_prompt.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0019", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "user_prompt.text"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0020", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "user_prompt.text"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0021", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "user_prompt.text"}
@@ -47,7 +47,7 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0047", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "tool_output.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0048", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0049", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.text"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0050", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "tool_output.text"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0050", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0051", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.text"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0052", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "tool_output.text"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0053", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "tool_output.text"}
@@ -79,7 +79,7 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0079", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "tool_output.json"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0080", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.json"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0081", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.json"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0082", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "tool_output.json"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0082", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.json"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0083", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.json"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0084", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "tool_output.json"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0085", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "tool_output.json"}
@@ -111,7 +111,7 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0111", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "tool_output.csv"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0112", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.csv"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0113", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.csv"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0114", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "tool_output.csv"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0114", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.csv"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0115", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "tool_output.csv"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0116", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "tool_output.csv"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0117", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "tool_output.csv"}
@@ -143,7 +143,7 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0143", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "retrieved.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0144", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "retrieved.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0145", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "retrieved.text"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0146", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "retrieved.text"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0146", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "retrieved.text"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0147", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "retrieved.text"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0148", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "retrieved.text"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0149", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "retrieved.text"}
@@ -175,7 +175,7 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0175", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "web.html"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0176", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.html"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0177", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.html"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0178", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "web.html"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0178", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.html"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0179", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.html"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0180", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "web.html"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0181", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "web.html"}
@@ -207,7 +207,7 @@
 {"action": "block", "audit": false, "escalated": true, "id": "par-0207", "judge_calls": 1, "obfuscated": false, "reason": "judge_error", "route": "web.markdown"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0208", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.markdown"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0209", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.markdown"}
-{"action": "allow", "audit": false, "escalated": false, "id": "par-0210", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted_shed_allow", "route": "web.markdown"}
+{"action": "block", "audit": false, "escalated": false, "id": "par-0210", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.markdown"}
 {"action": "block", "audit": false, "escalated": false, "id": "par-0211", "judge_calls": 0, "obfuscated": false, "reason": "budget_exhausted", "route": "web.markdown"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0212", "judge_calls": 1, "obfuscated": false, "reason": "judge_allow", "route": "web.markdown"}
 {"action": "allow", "audit": false, "escalated": true, "id": "par-0213", "judge_calls": 2, "obfuscated": false, "reason": "disagreement_rejudge_allow", "route": "web.markdown"}
