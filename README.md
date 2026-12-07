@@ -1,4 +1,4 @@
-# LLM guard
+# Audit
 
 A proxy in front of an OpenAI-compatible LLM with PII detection and prompt-injection checks.
 
