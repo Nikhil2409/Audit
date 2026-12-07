@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.env
+.venv/
+venv/
+data/
+sidecar/models/
+results/
+*.onnx
+*.bin
+*.safetensors
+.DS_Store
+/api/main
+/api/fakellm/main
+/api/fakellm/fakellm
+.idea/

@@ -1,0 +1,9 @@
+server:
+  listen: ":8080"
+
+upstream:
+  base_url: "http://localhost:9000/v1"
+  timeout: 10s
+
+fakellm:
+  listen: ":9000"

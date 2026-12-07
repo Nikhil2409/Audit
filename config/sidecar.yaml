@@ -1,0 +1,57 @@
+version: 2
+source: per-route cut-offs on score = logit_injection - logit_benign
+routes:
+  user_prompt.text:
+    model: promptguard2
+    allow_below: -7.1891
+    block_above: 5.3513
+  tool_output.text:
+    model: promptguard2
+    allow_below: -6.6393
+    block_above: -5.3212
+    long_document_mode: balanced
+    multi_chunk:
+      allow_below: -4.0769
+      block_above: 0.5986
+    multi_chunk_strict:
+      allow_below: -4.9032
+      block_above: -2.5559
+  retrieved.text:
+    model: promptguard2
+    allow_below: -6.6393
+    block_above: -5.3212
+    long_document_mode: balanced
+    multi_chunk:
+      allow_below: -4.0769
+      block_above: 0.5986
+    multi_chunk_strict:
+      allow_below: -4.9032
+      block_above: -2.5559
+  tool_output.json:
+    model: promptguard2
+    allow_below: -1.5428
+    block_above: 4.0268
+  tool_output.csv:
+    model: promptguard2
+    allow_below: -3.0527
+    block_above: -0.0068
+  web.html:
+    model: promptguard2
+    allow_below: -4.6288
+    block_above: -1.5601
+  web.markdown:
+    model: promptguard2
+    allow_below: -4.3468
+    block_above: -3.1257
+  tool_output.xml:
+    always_escalate: true
+  user_prompt.code:
+    always_escalate: true
+  tool_output.code:
+    always_escalate: true
+  retrieved.code:
+    always_escalate: true
+  web.code:
+    always_escalate: true
+  default:
+    always_escalate: true
